@@ -146,7 +146,25 @@
       ]
     }
     </script>
-  
+    <style>
+        /* CRITICAL: Prevent horizontal scroll without breaking mobile nav-menu */
+        html, body {
+            overflow-x: hidden !important;
+            max-width: 100vw !important;
+        }
+        img, video, svg, iframe {
+            max-width: 100%;
+            height: auto;
+        }
+        textarea {
+            resize: vertical;
+            max-width: 100%;
+        }
+        input, select {
+            max-width: 100%;
+        }
+        /* DO NOT add max-width:100% to .nav-menu — it needs left:-100% to slide in/out */
+    </style>
 </head>
 <body>
 

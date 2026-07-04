@@ -1513,9 +1513,13 @@ a {
 
 /* Small Tablets & Mobile Devices (768px and down) */
 @media (max-width: 768px) {
-    /* ---- Overflow fix: prevent ANY element from causing h-scroll ---- */
-    section, header, footer, .section-container {
+    /* ---- Overflow fix: prevent h-scroll BUT never clip the fixed nav-menu ---- */
+    section, footer, .section-container {
         overflow-x: hidden;
+    }
+    /* Header itself must NOT have overflow:hidden — it would clip the fixed nav-menu panel */
+    header.navbar {
+        overflow: visible;
     }
 
     .section-title {
